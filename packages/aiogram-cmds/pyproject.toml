@@ -35,7 +35,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "tomli>=2.0",
-    "babel>=2.16",
+    "babel>=2.19.0",
     "hypothesis>=6",
     "pyperf>=2.9",
     "orjson>=3.10",
