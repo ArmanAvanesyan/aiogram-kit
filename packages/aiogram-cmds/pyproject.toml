@@ -38,7 +38,6 @@ dev = [
     "babel>=2.19.0",
     "hypothesis>=6",
     "pyperf>=2.9",
-    "orjson>=3.10",
     "psutil>=6",
     "pytest>=7.0.0",
     # Allow older plugins for aiogram 3.0; latest-aiogram jobs still test newer ones.

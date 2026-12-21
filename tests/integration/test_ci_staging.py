@@ -121,9 +121,9 @@ def test_cmds_benchmark_tools_are_installed_after_clean_sdk_verification():
     script = scripts[0]
     assert "cp -R tests examples benchmarks" in script
     assert "cp -R src" not in script
-    assert script.index('find_spec("redis") is None') < script.index("orjson psutil pyperf")
+    assert script.index('find_spec("redis") is None') < script.index("psutil pyperf")
     assert script.index("examples/application_profiles.py --dry-run") < script.index(
-        "orjson psutil pyperf"
+        "psutil pyperf"
     )
     assert "-m pytest tests/unit/test_benchmark_sampling.py" in script
 

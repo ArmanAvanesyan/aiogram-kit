@@ -80,8 +80,9 @@ translator callbacks retain their uncached behavior.
 Run `python benchmarks/run.py --engine python --output result.json` against an
 installed wheel. Use `--engine rust` for an installed companion. The same driver
 runs against published 0.2.0 without source-path injection. New compiled APIs are
-marked `new_only`, not presented as baseline-comparable features. An orjson
-comparator shows how a general serializer compares with the custom engine.
+marked `new_only`, not presented as baseline-comparable features. The standard-library JSON
+comparator verifies the same fingerprint using compact, sorted UTF-8 JSON.
+Compare its timings only with runs using the same serializer.
 
 `--quick` is exploratory and cannot qualify publication. Reports include raw CPU
 and wall samples, nearest-rank p95, RSS and effect/translation call counts. Realistic

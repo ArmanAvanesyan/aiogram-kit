@@ -226,7 +226,7 @@ jobs:
           (cd "$target" && "$target/env/bin/python" -m pytest tests/unit tests/integration)
           (cd "$target" && "$target/env/bin/python" examples/application_profiles.py --dry-run)
           # Verify source benchmark tooling only after the clean SDK profile passes.
-          uv pip install --python "$target/env/bin/python" orjson psutil pyperf
+          uv pip install --python "$target/env/bin/python" psutil pyperf
           (cd "$target" && "$target/env/bin/python" -m pytest tests/unit/test_benchmark_sampling.py)
         done
     - uses: actions/upload-artifact@v6

@@ -134,7 +134,7 @@ def port(package: pathlib.Path, source: pathlib.Path) -> dict:
                         .replace(
                             "\ndone\n",
                             "\n  # Verify source benchmark tooling only after the clean SDK profile passes.\n"
-                            '  uv pip install --python "$target/env/bin/python" orjson psutil pyperf\n'
+                            '  uv pip install --python "$target/env/bin/python" psutil pyperf\n'
                             '  (cd "$target" && "$target/env/bin/python" -m pytest '
                             "tests/unit/test_benchmark_sampling.py)\ndone\n",
                         )
