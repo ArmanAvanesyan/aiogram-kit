@@ -23,7 +23,6 @@ import time
 from importlib.metadata import version
 from pathlib import Path
 
-import orjson
 import psutil
 import pyperf
 
@@ -110,7 +109,9 @@ def workloads(engine: str, quick: bool):
                 ],
             }
             return hashlib.sha256(
-                orjson.dumps(data, option=orjson.OPT_SORT_KEYS)
+                json.dumps(
+                    data, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+                ).encode()
             ).hexdigest()
 
         assert render() == comparator()
@@ -140,7 +141,7 @@ def workloads(engine: str, quick: bool):
                     False,
                 ),
                 (f"render_and_fingerprint/{size}", render, 30, counters, False),
-                (f"orjson_comparator/{size}", comparator, 30, counters, False),
+                (f"stdlib_json_comparator/{size}", comparator, 30, counters, False),
                 (
                     f"resolved_fingerprint/{size}",
                     lambda _rows=rendered: payload_fingerprint(

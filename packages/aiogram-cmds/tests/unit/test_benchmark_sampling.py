@@ -15,7 +15,7 @@ def driver(monkeypatch):
         pytest.skip(
             "Source-only benchmark driver is absent from this SDK artifact profile"
         )
-    for dependency in ("orjson", "psutil", "pyperf"):
+    for dependency in ("psutil", "pyperf"):
         pytest.importorskip(dependency)
     spec = importlib.util.spec_from_file_location("cmds_sampling_driver", path)
     module = importlib.util.module_from_spec(spec)
